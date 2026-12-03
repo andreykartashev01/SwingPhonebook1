@@ -1,0 +1,22 @@
+
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "1"
+      MSSQL_PID: "Developer"
+    ports:
+      - "1433:1433"
+
+  app:
+    build: .
+    depends_on:
+      - db
+    environment:
+      SPRING_PROFILES_ACTIVE: sqlserver
+      SPRING_DATASOURCE_URL: "jdbc:sqlserver://db:1433;databaseName=phonebook;encrypt=false;trustServerCertificate=true"
+      SPRING_DATASOURCE_USERNAME: sa
+      SPRING_DATASOURCE_PASSWORD: "1"
+    ports:
+      - "8081:8080"
